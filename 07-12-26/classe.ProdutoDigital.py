@@ -89,3 +89,44 @@ pp1 = ProdutoPerecivel("Arroz", 15, 10, date(2026, 11, 20))
 pp1.exibir()
 
 print("-" * 80) 
+
+class ProdutoDigital(Produto):
+    def __init__(self, nome, preco, estoque, formato, tamanho_mb):
+        super().__init__(nome, preco, estoque)
+        self.__formato = ""
+        self.__tamanho_mb = 0
+        self.set_formato(formato)
+        self.set_tamanho_mb(tamanho_mb)
+
+    # Getter e Setter para formato
+    def get_formato(self):
+        return self.__formato
+
+    def set_formato(self, formato):
+        if isinstance(formato, str) and len(formato.strip()) > 0:
+            self.__formato = formato
+        else:
+            print("Erro: o formato deve ser uma string não vazia.")
+
+    # Getter e Setter para tamanho_mb
+    def get_tamanho_mb(self):
+        return self.__tamanho_mb
+
+    def set_tamanho_mb(self, tamanho_mb):
+        if isinstance(tamanho_mb, (int, float)) and not isinstance(tamanho_mb, bool) and tamanho_mb > 0:
+            self.__tamanho_mb = tamanho_mb
+        else:
+            print("Erro: o tamanho_mb deve ser um número maior que 0.")
+
+    # Método exibir() sobrescrito
+    def exibir(self):
+        super().exibir()
+        print(f"Formato: {self.__formato} | Tamanho: {self.__tamanho_mb} MB")
+
+pd1 = ProdutoDigital("E-book", 49.90, 100, "PDF", 15.5)
+pd2 = ProdutoDigital("Software", 120.00, 50, "EXE", 350)
+pd3 = ProdutoDigital("Curso Online", 199.90, 200, "MP4", 2400)
+
+pd1.exibir()
+pd2.exibir()
+pd3.exibir()
